@@ -7,13 +7,20 @@ import "@fontsource-variable/dm-sans";
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio de devestevenson — UX Designer & Digital Product Creator."
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>devestevenson — UX Designer & Digital Product Creator</title>
   </head>
-  <body class="min-h-screen selection:bg-white selection:text-black">
+  <body class="relative min-h-dvh bg-[#09090b] text-zinc-100">
+    <!-- Luz ambiental superior ultra sutil -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(255,255,255,0.045),transparent)]"
+    ></div>
     <slot />
   </body>
 </html>
-
-<script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>

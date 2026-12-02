@@ -1,24 +1,58 @@
 @import "tailwindcss";
 
-html {
-    background-color: #000000;
+@layer base {
+  html {
+    background-color: #09090b;
     color-scheme: dark;
-    color: #ededed;
-}
+    color: #fafafa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-body {
-    font-family: 'DM Sans Variable', sans-serif;
-    /* background-color: #000000; */
-    color: #ededed;
-    min-height: 100vh;
+  body {
+    font-family: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #09090b;
+    color: #fafafa;
+    min-height: 100dvh;
     overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #fafafa;
+    color: #09090b;
+  }
 }
 
-::selection {
-    background-color: #ffffff;
-    color: #000000;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-::-webkit-scrollbar {
-    display: none;
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 {
+  animation-delay: 80ms;
+}
+
+.stagger-2 {
+  animation-delay: 160ms;
+}
+
+.stagger-3 {
+  animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
 }

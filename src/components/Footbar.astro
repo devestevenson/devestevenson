@@ -1,32 +1,32 @@
 ---
-
+const links = [
+  { label: "LinkedIn", href: "https://linkedin.com" },
+  { label: "GitHub", href: "https://github.com" },
+  { label: "Behance", href: "https://behance.net" },
+  { label: "Email", href: "mailto:devestevenson@gmail.com" },
+];
 ---
 
 <div
-  class="inline-flex flex-wrap justify-center items-center gap-4 sm:gap-6 px-5 py-2 rounded-full border border-white/[0.08] bg-white/[0.02] backdrop-blur-xl text-xs sm:text-sm font-medium tracking-wide shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)]"
+  class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/[0.07] pt-6 text-xs text-zinc-500"
 >
-  <span class="text-neutral-500">devestevenson</span>
-  <span class="size-1 rounded-full bg-neutral-700 hidden sm:inline-block"
-  ></span>
-  <a
-    href="https://linkedin.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="text-neutral-400 hover:text-white transition-colors duration-200"
-    >Linkedin</a
-  >
-  <a
-    href="https://github.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="text-neutral-400 hover:text-white transition-colors duration-200"
-    >Github</a
-  >
-  <a
-    href="https://behance.net"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="text-neutral-400 hover:text-white transition-colors duration-200"
-    >Behance</a
-  >
+  <span>devestevenson</span>
+
+  <nav aria-label="Redes sociales" class="flex flex-wrap items-center gap-5">
+    {
+      links.map((link) => {
+        const isExternal = link.href.startsWith("http");
+        return (
+          <a
+            href={link.href}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            class="transition-colors duration-200 hover:text-zinc-100 focus-visible:outline-none focus-visible:text-zinc-100"
+          >
+            {link.label}
+          </a>
+        );
+      })
+    }
+  </nav>
 </div>
