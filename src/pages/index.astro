@@ -1,13 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Avatar from "../components/Avatar.astro";
-import Footbar from "../components/Footbar.astro";
 
 const projects = [
   {
-    name: "Promoty",
-    href: "https://promoty.vercel.app/",
-    domain: "promoty.vercel.app",
+    name: "Hopino",
+    href: "https://www.hopino.online/",
+    domain: "hopino.online",
   },
   {
     name: "Guiaty",
@@ -15,93 +14,131 @@ const projects = [
     domain: "guiaty.com",
   },
   {
-    name: "Hopino",
-    href: "https://www.hopino.online/",
-    domain: "hopino.online",
-  },
-  {
     name: "Pohemaro",
     href: "https://pohemaro.vercel.app/",
     domain: "pohemaro.vercel.app",
   },
+  {
+    name: "Promoty",
+    href: "https://promoty.vercel.app/",
+    domain: "promoty.vercel.app",
+  },
+];
+
+const socials = [
+  { label: "LinkedIn", action: "Visitar", href: "https://linkedin.com" },
+  { label: "GitHub", action: "Visitar", href: "https://github.com" },
+  { label: "Behance", action: "Visitar", href: "https://behance.net" },
+  { label: "Email", action: "Escribir", href: "mailto:devestevenson@gmail.com" },
 ];
 ---
 
 <Layout>
-  <main
-    class="relative z-10 mx-auto flex min-h-dvh w-full max-w-[540px] flex-col justify-between px-6 py-14 sm:py-20"
-  >
-    <div class="w-full">
-      <!-- Encabezado -->
-      <header class="animate-fade-up flex items-center gap-4">
-        <Avatar />
-        <div class="space-y-0.5">
-          <h1
-            class="text-lg sm:text-xl font-medium tracking-[-0.02em] text-zinc-100"
-          >
-            devestevenson
-          </h1>
-          <p class="text-sm text-zinc-400">
-            UX Designer &amp; Digital Product Creator
-          </p>
-        </div>
-      </header>
+  <main class="mx-auto w-full max-w-[540px] px-6 py-16 sm:py-24">
+    <!-- Perfil e introducción -->
+    <header class="animate-fade-up">
+      <Avatar />
 
-      <!-- Lista minimalista de proyectos -->
-      <section
-        aria-labelledby="projects-heading"
-        class="animate-fade-up stagger-1 mt-12"
+      <h1
+        class="mt-8 text-[1.45rem] sm:text-[1.7rem] font-bold tracking-[-0.03em] leading-[1.25] text-neutral-900"
       >
+        Hola, soy devestevenson.<br />
+        UX Designer &amp; Digital Product Creator.
+      </h1>
+
+      <p
+        class="mt-5 font-mono text-[13px] leading-[1.8] text-neutral-600"
+      >
+        Diseño interfaces limpias y productos digitales pensados para ser
+        simples, claros y funcionales.
+      </p>
+    </header>
+
+    <!-- Proyectos -->
+    <section
+      id="proyectos"
+      aria-labelledby="projects-heading"
+      class="animate-fade-up stagger-1 mt-16"
+    >
+      <div class="mb-5 flex items-baseline justify-between">
         <h2
           id="projects-heading"
-          class="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500"
+          class="text-xl font-bold tracking-[-0.025em] text-neutral-900"
         >
           Proyectos
         </h2>
+        <span class="font-mono text-xs text-neutral-500">
+          {projects.length} proyectos
+        </span>
+      </div>
 
-        <ul class="group/list divide-y divide-white/[0.07] border-y border-white/[0.07]">
-          {
-            projects.map((project) => (
-              <li class="transition-opacity duration-200 group-hover/list:opacity-45 hover:!opacity-100">
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group -mx-3 flex items-center justify-between gap-4 rounded-lg px-3 py-4 transition-colors duration-200 hover:bg-white/[0.03] focus-visible:bg-white/[0.04] focus-visible:outline-none"
+      <div class="flex flex-col gap-3.5">
+        {
+          projects.map((project) => (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group block rounded-xl bg-[#f4f4f2] px-5 py-5 transition-colors duration-200 hover:bg-[#ebebe8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/20"
+            >
+              <h3 class="text-[15px] font-bold tracking-[-0.015em] text-neutral-900">
+                {project.name}
+              </h3>
+
+              <p class="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs text-neutral-600 transition-colors duration-200 group-hover:text-neutral-950">
+                <span>{project.domain}</span>
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-200 group-hover:translate-x-1"
+                  >&rarr;</span
                 >
-                  <span class="text-[15px] font-medium tracking-[-0.01em] text-zinc-200 transition-colors duration-200 group-hover:text-white">
-                    {project.name}
-                  </span>
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
-                  <span class="flex items-center gap-2.5 text-xs text-zinc-500 transition-colors duration-200 group-hover:text-zinc-300">
-                    <span class="hidden sm:inline">{project.domain}</span>
-                    <svg
-                      class="size-3.5 text-zinc-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-100"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.75"
+    <!-- Redes sociales -->
+    <section
+      aria-labelledby="socials-heading"
+      class="animate-fade-up stagger-2 mt-16"
+    >
+      <h2
+        id="socials-heading"
+        class="mb-4 text-xl font-bold tracking-[-0.025em] text-neutral-900"
+      >
+        Redes
+      </h2>
+
+      <ul class="divide-y divide-neutral-200 border-b border-neutral-200">
+        {
+          socials.map((social) => {
+            const isExternal = social.href.startsWith("http");
+            return (
+              <li>
+                <a
+                  href={social.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  class="group flex items-center justify-between py-3.5 font-mono text-[13px] text-neutral-800 transition-colors duration-200 hover:text-neutral-950 focus-visible:outline-none"
+                >
+                  <span>{social.label}</span>
+                  <span class="inline-flex items-center gap-1.5 text-neutral-500 transition-colors duration-200 group-hover:text-neutral-950">
+                    <span>{social.action}</span>
+                    <span
                       aria-hidden="true"
+                      class="transition-transform duration-200 group-hover:translate-x-1"
                     >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"
-                      />
-                    </svg>
+                      &rarr;
+                    </span>
                   </span>
                 </a>
               </li>
-            ))
-          }
-        </ul>
-      </section>
-    </div>
-
-    <!-- Pie de página -->
-    <footer class="animate-fade-up stagger-2 mt-16 w-full">
-      <Footbar />
-    </footer>
+            );
+          })
+        }
+      </ul>
+    </section>
   </main>
 </Layout>

@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
   html {
-    background-color: #09090b;
-    color-scheme: dark;
-    color: #fafafa;
+    background-color: #fafaf9;
+    color-scheme: light;
+    color: #171717;
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    font-family: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #09090b;
-    color: #fafafa;
+    font-family: var(--font-sans);
+    background-color: #fafaf9;
+    color: #171717;
     min-height: 100dvh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #fafafa;
-    color: #09090b;
+    background-color: #171717;
+    color: #fafaf9;
   }
 }
 
@@ -36,19 +42,19 @@
 }
 
 .animate-fade-up {
-  animation: fade-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .stagger-1 {
-  animation-delay: 80ms;
+  animation-delay: 70ms;
 }
 
 .stagger-2 {
-  animation-delay: 160ms;
+  animation-delay: 140ms;
 }
 
 .stagger-3 {
-  animation-delay: 240ms;
+  animation-delay: 210ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
