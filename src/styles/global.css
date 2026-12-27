@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'DM Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
     background-color: #fafaf9;
-    color-scheme: light;
     color: #171717;
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -18,9 +16,6 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #fafaf9;
-    color: #171717;
-    min-height: 100dvh;
     overflow-x: hidden;
   }
 
@@ -51,10 +46,6 @@
 
 .stagger-2 {
   animation-delay: 140ms;
-}
-
-.stagger-3 {
-  animation-delay: 210ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
