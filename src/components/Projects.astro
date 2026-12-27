@@ -1,0 +1,68 @@
+---
+const projects = [
+  {
+    name: "Muchapromo",
+    href: "https://www.muchapromo.com/",
+    domain: "muchapromo.com",
+  },
+  {
+    name: "Guiaty",
+    href: "https://www.guiaty.com/",
+    domain: "guiaty.com",
+  },
+  {
+    name: "Hopino",
+    href: "https://www.hopino.online/",
+    domain: "hopino.online",
+  },
+  {
+    name: "Pohemaro",
+    href: "https://pohemaro.vercel.app/",
+    domain: "pohemaro.vercel.app",
+  },
+];
+---
+
+<section
+  id="proyectos"
+  aria-labelledby="projects-heading"
+  class="animate-fade-up stagger-1 mt-16"
+>
+  <div class="mb-5 flex items-baseline justify-between">
+    <h2
+      id="projects-heading"
+      class="text-xl font-bold tracking-[-0.025em] text-neutral-900"
+    >
+      Proyectos
+    </h2>
+    <span class="font-mono text-xs text-neutral-500">
+      {projects.length} proyectos
+    </span>
+  </div>
+
+  <div class="flex flex-col gap-3.5">
+    {
+      projects.map((project) => (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block rounded-xl bg-[#f4f4f2] px-5 py-5 transition-colors duration-200 hover:bg-[#ebebe8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/20"
+        >
+          <h3 class="text-[15px] font-bold tracking-[-0.015em] text-neutral-900">
+            {project.name}
+          </h3>
+
+          <p class="mt-2.5 inline-flex items-center gap-1.5 font-mono text-xs text-neutral-600 transition-colors duration-200 group-hover:text-neutral-950">
+            <span>{project.domain}</span>
+            <span
+              aria-hidden="true"
+              class="transition-transform duration-200 group-hover:translate-x-1"
+              >&rarr;</span
+            >
+          </p>
+        </a>
+      ))
+    }
+  </div>
+</section>
